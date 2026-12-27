@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M B S DATA LINK</title>
+<style>
+:root{--blue:#155bd7;--navy:#0b347f;--pale:#edf4ff;--ink:#18243a;--muted:#69778e;--line:#e4eaf3}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fd;color:var(--ink);font-family:Arial,sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy)}.logo{background:linear-gradient(135deg,#2d7bff,#073a9c);color:white;border-radius:12px;padding:12px}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#fff}.soft{background:var(--pale);color:var(--blue)}
+main{max-width:1120px;margin:auto;padding:28px 20px 55px}.hero{border-radius:22px;padding:38px;background:linear-gradient(120deg,#0b398f,#1769ed);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#d5e5ff}h1{font-size:clamp(31px,5vw,49px);line-height:1.08;margin:14px 0}.hero p{color:#e2ecff;line-height:1.6;max-width:540px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.wallet-preview{background:#ffffff1c;border:1px solid #ffffff50;border-radius:18px;padding:22px}.wallet-preview small{color:#dce9ff}.wallet-preview strong{display:block;font-size:30px;margin:12px 0}.wallet-preview button{margin-top:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.tile .ico{width:44px;height:44px;display:grid;place-items:center;background:var(--pale);border-radius:12px;font-size:22px;margin-bottom:13px}.tile h3{font-size:15px;margin:0 0 7px}.tile p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.wallet-area{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{margin:0 0 8px}.balance{font-size:28px;font-weight:800;color:var(--navy);margin:10px 0}.muted{font-size:12px;color:var(--muted);line-height:1.5}.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.notice{margin-top:20px;padding:14px 16px;background:#edf4ff;border:1px solid #d9e7ff;border-radius:13px;color:#31517f;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:22px;background:#fff;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.overlay{display:none;position:fixed;inset:0;background:#07152e99;z-index:8;align-items:center;justify-content:center;padding:16px}.modal{width:min(100%,390px);background:#fff;padding:23px;border-radius:18px}.modal h2{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted)}.close{float:right;background:#eef2f8;color:#333}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}input{width:100%;padding:12px;border:1px solid #dce4f0;border-radius:9px;font-size:14px}.modal .primary{width:100%;margin-top:16px}.msg{display:none;margin-top:12px;padding:10px;background:#fff4d8;color:#75520b;border-radius:8px;font-size:12px;line-height:1.5}.signed{display:none;align-items:center;gap:10px}.signed span{font-size:12px;color:var(--muted)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:26px}.grid{grid-template-columns:repeat(2,1fr)}.wallet-area{grid-template-columns:1fr}}@media(max-width:390px){main{padding:18px 13px}.tile{padding:14px}.nav{padding:11px 13px}.brand{font-size:14px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><div class="logo">MBS</div><span>M B S DATA LINK</span></div><div id="authButtons"><button class="primary" onclick="openModal('login')">Login / Register</button></div><div class="signed" id="signedIn"><span id="userEmail"></span><button class="soft" id="logoutBtn">Sign out</button></div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">FAST • SIMPLE • RELIABLE</div><h1>Stay connected with M B S DATA LINK.</h1><p>Manage your data, airtime and wallet services from one simple dashboard.</p><div class="actions"><button class="soft" onclick="openModal('register')">Create account</button><button style="background:#ffffff20;color:white;border:1px solid #ffffff70" onclick="openModal('login')">Sign in</button></div></div><div class="wallet-preview"><small>MY WALLET</small><strong>₦0.00</strong><small>Wallet display is awaiting secure server integration.</small><br><button class="soft" onclick="showWalletNotice()">＋ Fund wallet</button></div></section>
+<div class="section-head"><h2>Our services</h2><span>Choose a service</span></div><section class="grid">
+<article class="tile"><div class="ico">📶</div><h3>Buy Data</h3><p>Explore mobile data bundles for supported networks.</p></article><article class="tile"><div class="ico">📱</div><h3>Buy Airtime</h3><p>Top up a supported mobile number.</p></article><article class="tile"><div class="ico">👛</div><h3>My Wallet</h3><p>View your balance and wallet activity.</p></article><article class="tile"><div class="ico">🧾</div><h3>Transactions</h3><p>Review deposits and service orders.</p></article></section>
+<div class="section-head"><h2>Wallet overview</h2><span>Secure wallet setup pending</span></div><section class="wallet-area"><div class="panel"><h3>Available balance</h3><div class="balance">₦0.00</div><div class="muted">Real wallet balances will be loaded from a trusted server after payment integration.</div><div class="actions-row"><button class="primary" onclick="showWalletNotice()">Fund wallet</button><button class="soft" onclick="showWalletNotice()">Withdraw</button></div></div><div class="panel"><h3>Recent activity</h3><p class="muted">No transactions to display yet. Activity will appear here after the secure transaction service is connected.</p></div></section>
+<div class="notice"><b>Security note:</b> Firebase Authentication is connected for email/password account registration and sign-in. Wallet funding, withdrawals, data purchases and airtime purchases are not enabled. Never store wallet balances or payment secrets in browser code; these actions need trusted server-side checks.</div>
+</main><footer>© 2026 M B S DATA LINK · All rights reserved</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2 id="mtitle">Sign in</h2><p id="mdesc">Access your account.</p><form id="form"><div id="fields"></div><button class="primary" id="submit" type="submit">Continue</button></form><div class="msg" id="msg" role="status"></div></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCdna7NmTZAXVEZ1ks1AEj2aFIt-5-mW0w",
+  authDomain: "m-b-s-data-link.firebaseapp.com",
+  projectId: "m-b-s-data-link",
+  storageBucket: "m-b-s-data-link.firebasestorage.app",
+  messagingSenderId: "1078070762074",
+  appId: "1:1078070762074:web:53161a96b488e081979663",
+  measurementId: "G-DXPZFKBV5L"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let mode = 'login';
+const overlay = document.getElementById('overlay');
+const msg = document.getElementById('msg');
+function showMessage(text, isError=false){msg.textContent=text;msg.style.display='block';msg.style.background=isError?'#ffeded':'#eaf7ee';msg.style.color=isError?'#922':'#245b35';}
+window.openModal = function(nextMode){mode=nextMode;document.getElementById('mtitle').textContent=mode==='login'?'Welcome back':'Create an account';document.getElementById('mdesc').textContent=mode==='login'?'Sign in to M B S DATA LINK.':'Register with your email and a password.';document.getElementById('submit').textContent=mode==='login'?'Sign in':'Create account';document.getElementById('fields').innerHTML=(mode==='register'?'<label>Full name</label><input id="fullName" autocomplete="name" required placeholder="Your full name">':'')+'<label>Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><label>Password</label><input id="password" type="password" autocomplete="'+(mode==='login'?'current-password':'new-password')+'" minlength="6" required placeholder="At least 6 characters">';msg.style.display='none';overlay.style.display='flex';};
+window.closeModal = function(){overlay.style.display='none';};
+window.showWalletNotice = function(){alert('Wallet funding and withdrawals are not enabled yet. They require secure server-side payment integration.');};
+document.getElementById('form').addEventListener('submit', async (event)=>{event.preventDefault();const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;const button=document.getElementById('submit');button.disabled=true;button.textContent='Please wait…';msg.style.display='none';try{if(mode==='register'){const fullName=document.getElementById('fullName').value.trim();const credential=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,'users',credential.user.uid),{fullName,email,createdAt:serverTimestamp(),accountStatus:'active'});showMessage('Account created successfully. You are signed in.');}else{await signInWithEmailAndPassword(auth,email,password);showMessage('Signed in successfully.');}setTimeout(()=>closeModal(),900);}catch(error){let message=error.message;if(error.code==='auth/email-already-in-use')message='This email is already registered. Please sign in.';else if(error.code==='auth/invalid-credential')message='Email or password is incorrect.';else if(error.code==='auth/weak-password')message='Choose a stronger password (at least 6 characters).';else if(error.code==='auth/network-request-failed')message='Network error. Check your internet connection.';showMessage(message,true);}finally{button.disabled=false;button.textContent=mode==='login'?'Sign in':'Create account';}});
+onAuthStateChanged(auth,(user)=>{document.getElementById('authButtons').style.display=user?'none':'block';document.getElementById('signedIn').style.display=user?'flex':'none';document.getElementById('userEmail').textContent=user?user.email:'';});
+document.getElementById('logoutBtn').addEventListener('click',()=>signOut(auth).catch(e=>alert(e.message)));
+</script></body></html>
